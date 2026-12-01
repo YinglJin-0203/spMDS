@@ -19,7 +19,8 @@
 compute_lcurve <- function(delta_list, phi_list, P, K, D,
                            lambda_seq, rho = 1,
                            admm_iter = 15, max_iter = 1000, tol = 1e-5,
-                           warm_start = TRUE, verbose_fit = FALSE) {
+                           warm_start = TRUE, verbose_fit = FALSE,
+                           penalty_type = c("l1", "temporal")) {
 
   lambda_seq <- sort(lambda_seq, decreasing = TRUE)
   n_lambda <- length(lambda_seq)
@@ -52,17 +53,17 @@ compute_lcurve <- function(delta_list, phi_list, P, K, D,
       )
     })
 
-    sp <- compute_stress_and_penalty(delta_list, fit_i$C_list, fit_i$B)
-    stress_vec[i] <- sp$stress
-    penalty_vec[i] <- sp$penalty
-    movement_vec[i] <- sp$movement
+    sp <- compute_objective(delta_list, Phi_list, fit_i$B, lam, penalty_type)
+    stress_vec[i] <- sp['stress']
+    penalty_vec[i] <- sp['penalty']
+    movement_vec[i] <- sp['movement']
     time_vec[i] <- t_elapsed[3]
     fits[[i]] <- fit_i
 
     if (warm_start) B_warm <- fit_i$B
 
-    cat(sprintf("  stress = %.4f, penalty (||B||_1) = %.4f, time = %.1fs\n",
-                sp$stress, sp$penalty, t_elapsed["elapsed"]))
+    cat(sprintf("  stress = %.4f, penalty = %.4f, time = %.1fs\n",
+                sp['stress'], sp['penalty'], t_elapsed["elapsed"]))
   }
 
   lcurve_df <- data.frame(

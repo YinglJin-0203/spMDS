@@ -43,6 +43,9 @@ phi_list <- lapply(1:nT, function(t) as.numeric(basis_obj[t, ]))
 
 # lambda search
 lambda_seq <- 10^seq(-3, 1, length.out = 10)  # log-spaced grid
+
+#
+
 lcurve_df <- compute_lcurve(
   delta_list = delta_list, phi_list = phi_list,
   P = P, K = K, D = 2,

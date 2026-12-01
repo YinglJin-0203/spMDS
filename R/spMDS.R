@@ -125,6 +125,7 @@ spMDS <- function(delta_list, phi_list, P, K, D,
 
   return(list(
     C_list = Ct_final,
+    B = B,
     objective_history = obj_history[1:(m+1)],
     stress = stress[1:(m+1)],
     movement = movement[1:(m+1)],
